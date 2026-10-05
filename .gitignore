@@ -1,6 +1,10 @@
 # OS junk
 .DS_Store
 
+# skills
+
+agent/skills
+
 # Secrets / auth state
 .env
 .env.*
@@ -44,3 +48,6 @@ agent/disabled-agent-browser-legacy
 
 ## mcp
 mcp-npx-cache*
+
+## temp
+tmp
