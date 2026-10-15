@@ -1,7 +1,9 @@
 {
-  "lastChangelogVersion": "1.0.3",
+  "lastChangelogVersion": "1.2.0",
   "enableSkillCommands": true,
-  "defaultTools": ["+codemode"],
+  "defaultTools": [
+    "+codemode"
+  ],
   "retry": {
     "enabled": true,
     "maxRetries": 3,
@@ -85,12 +87,13 @@
     "opencode/kimi-k3",
     "opencode/muse-spark-1.3-contributor-free"
   ],
-  "skills": ["~/.agents/skills"],
+  "skills": [
+    "~/.agents/skills"
+  ],
   "packages": [
     "npm:@aliou/pi-guardrails",
     "npm:pi-skill-palette",
     "npm:@sherif-fanous/pi-catppuccin",
-    "npm:pi-herdr-subagents",
     "npm:pi-autoresearch",
     "npm:pi-smart-fetch",
     "npm:@plannotator/pi-extension",

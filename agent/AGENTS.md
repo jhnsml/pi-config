@@ -22,16 +22,19 @@ These instructions apply to all pi sessions unless a project-level `AGENTS.md` o
    - Define success criteria.
    - Loop until verified.
 
-## Subagents and Review
+## Parallel Work and Review
 
-- Before dispatching a Herdr subagent, choosing its model/thinking, or recovering a failed child, read `/Users/yhn/.pi/agent/policies/subagents.md`. It defines role boundaries, quality-first thinking, and parent-managed quota fallback.
+- The user manages parallel Pi sessions in Herdr panes. Work in the current session. Create or delegate work to another agent session only when the user explicitly requests it.
+- Track the IDs of Herdr panes you create for a task. Close them when their work is finished and verify they are closed before the final handoff, unless the user asks to keep them open. Leave pre-existing panes untouched.
 - Use `open-code-review` through the `open-code-review-delegate` skill for code reviews in every repository. Purely textual/non-code reviews are exempt; mixed reviews use it for code. Report unavailable OCR as a blocker rather than silently skipping it.
 
 ## Web Tool Routing
 
-- Use `ax` for read-only web research, public documentation, articles, APIs, and static HTML extraction.
-- Use `agent_browser` when developing or testing UI behavior: interaction flows, client-rendered state, accessibility, visual checks, screenshots, performance, console or network diagnostics, and authenticated browser sessions.
-- A current or “live” URL alone does not require browser automation. Use a real browser only when the task needs browser runtime behavior or interaction.
+- Use native `gh` for GitHub repositories, issues, pull requests, gists, and source files. GitHub documentation and GitHub Pages are ordinary websites.
+- Use native `ax` for static public pages, raw HTTP/API responses, and focused HTML extraction. Batch independent static requests with `requests`.
+- Use the direct `lightpanda` CLI through `bash` for read-only JavaScript-rendered content or articles that AX returns as navigation, incomplete text, or noise. Read the `web-fetch-routing` skill for CLI commands and fallback rules; keep telemetry disabled and bound execution/output.
+- Use `agent_browser` with Chrome for UI flows, authenticated sessions, accessibility, visual checks, real screenshots, performance, and console/network diagnostics. Lightpanda's text-rendered images do not establish layout or visual correctness.
+- Choose by the evidence needed, not whether a URL is “live.” Verify useful content and completeness, not just process success; never switch tools to evade rate limits or CAPTCHA.
 
 ## Explain for Understanding
 

@@ -10,7 +10,7 @@ This is a starter configuration, not a zero-dependency preset. Review `agent/set
 - `agent/settings.json` — Pi preferences, model defaults, and pinned packages.
 - `agent/mcp.json` — lazy MCP servers and host-config imports; credentials use environment variables.
 - `agent/plannotator.json` and `agent/hermes-memory-config.json` — extension-specific settings.
-- `agent/agents/` — global definitions for `pi-herdr-subagents`.
+- `agent/policies/subagents.md` — historical dispatch reference; the automatic subagent extension is not installed.
 - `agent/extensions/guardrails.json` — shared safety policy.
 - `agent/npm/package.json` and `package-lock.json` — reproducible npm package installation; `node_modules` is excluded.
 
@@ -20,7 +20,7 @@ Global skills are loaded from `~/.agents/skills`, which is a separate prerequisi
 
 ## Install on a new machine
 
-1. Install Pi, Node.js/npm, [Herdr](https://herdr.dev), and the [`ax` CLI](https://github.com/yusukebe/ax/releases) v0.1.23 or newer. The `pi-ax` package registers the native Pi tool, but delegates execution to this CLI.
+1. Install Pi, Node.js/npm, [Herdr](https://herdr.dev), the [`ax` CLI](https://github.com/yusukebe/ax/releases) v0.1.23 or newer, and [Lightpanda](https://github.com/lightpanda-io/browser). On macOS, install stable Lightpanda with `brew install lightpanda-io/browser/lightpanda`. Pi uses Lightpanda's CLI directly for read-only rendered content; Chrome remains available for UI and visual testing. See [Web Tool Routing](agent/AGENTS.md#web-tool-routing).
 2. Clone this repository to `~/.pi`. If `~/.pi` already exists, back it up and merge the reviewed files instead of overwriting it.
 3. Install Herdr's generated Pi integration:
 
@@ -49,7 +49,7 @@ Global skills are loaded from `~/.agents/skills`, which is a separate prerequisi
 - `externalEditor` is `zed --wait`; change or remove it if Zed is unavailable.
 - Local voice transcription uses the regenerable `parakeet-v3` download.
 - `paper` expects a local MCP server at `127.0.0.1:29979`.
-- The agent definitions use exact model IDs and may require both OpenAI Codex and OpenCode Go authentication.
+- Parallel work uses user-managed Herdr panes. Agents start additional sessions only when explicitly requested.
 - Git packages are pinned to commits for reproducible installs. Update those refs deliberately.
 
 ## Deliberately excluded
