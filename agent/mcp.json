@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "headout-ode": {
+      "type": "http",
+      "url": "https://medusa.dev-headout.com/mcp"
+    },
     "delphi": {
       "url": "https://delphi.headout.com/tools/mcp",
       "headers": {

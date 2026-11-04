@@ -51,3 +51,6 @@ mcp-npx-cache*
 
 ## temp
 tmp
+
+## Portless
+portless-logs
