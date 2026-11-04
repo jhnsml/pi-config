@@ -49,9 +49,10 @@
   },
   "externalEditor": "zed --wait",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultModel": "gpt-6.1-terra",
   "defaultThinkingLevel": "medium",
   "modelThinkingLevels": {
+    "openai-codex/gpt-6.1-terra": "medium",
     "openai-codex/gpt-6.1-sol": "medium",
     "openai-codex/gpt-6-astra": "medium",
     "openai-codex/gpt-5.6-sol": "medium",
@@ -70,6 +71,7 @@
     "claude-code/claude-opus-5-5": "medium"
   },
   "enabledModels": [
+    "openai-codex/gpt-6.1-terra",
     "openai-codex/gpt-6.1-sol",
     "openai-codex/gpt-6-astra",
     "openai-codex/gpt-6-sol",
