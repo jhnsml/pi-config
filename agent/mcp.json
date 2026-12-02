@@ -13,7 +13,11 @@
     },
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "args": [
+        "-y",
+        "figma-developer-mcp",
+        "--stdio"
+      ],
       "env": {
         "FIGMA_API_KEY": "!security find-generic-password -a \"$USER\" -s pi-mcp-framelink-figma -w"
       },
@@ -21,6 +25,20 @@
       "toolExposure": {
         "get_figma_data": "direct"
       }
+    },
+    "tripsy": {
+      "url": "https://mcp.tripsy.app",
+      "exposure": "codemode",
+      "description": "Manage Tripsy trips, lodging, activities, transportation and expenses"
+    },
+    "ho-artifacts-mcp": {
+      "type": "http",
+      "url": "https://artifacts.headout.com/mcp",
+      "headers": {
+        "X-Headout-Artifacts-Client": "other",
+        "X-Headout-Artifacts-Plugin": "0.16.1"
+      },
+      "exposure": "codemode"
     }
   }
 }
