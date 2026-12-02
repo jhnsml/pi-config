@@ -13,6 +13,7 @@ agent/skills
 *.pem
 *.key
 agent/auth.json
+agent/mcp-auth.json
 agent/models-store.json
 
 # Sessions, memory, logs, databases
@@ -31,6 +32,8 @@ agent/trust.json
 agent/extensions/herdr-agent-state.ts
 agent/mcp-onboarding.json
 agent/mcp-cache.json
+agent/mcp.json.bak
+agent/crashes.json
 agent/migration-backups/
 
 # Large / regenerable artifacts
