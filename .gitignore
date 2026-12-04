@@ -29,7 +29,6 @@ pi-acp/
 
 # Machine-local and installer-managed state
 agent/trust.json
-agent/extensions/herdr-agent-state.ts
 agent/mcp-onboarding.json
 agent/mcp-cache.json
 agent/mcp.json.bak

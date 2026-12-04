@@ -24,8 +24,8 @@ These instructions apply to all pi sessions unless a project-level `AGENTS.md` o
 
 ## Parallel Work and Review
 
-- The user manages parallel Pi sessions in Herdr panes. Work in the current session. Create or delegate work to another agent session only when the user explicitly requests it.
-- Track the IDs of Herdr panes you create for a task. Close them when their work is finished and verify they are closed before the final handoff, unless the user asks to keep them open. Leave pre-existing panes untouched.
+- Work in the current Pi session. Use Rex to open or delegate to another Pi session only when the user explicitly requests it.
+- Track the IDs of Rex panes you create for the task. Close them when the work is done and verify they are closed, unless the user asks to keep them open. Leave pre-existing panes untouched.
 - Use `open-code-review` through the `open-code-review-delegate` skill for code reviews in every repository. Purely textual/non-code reviews are exempt; mixed reviews use it for code. Report unavailable OCR as a blocker rather than silently skipping it.
 
 ## Web Tool Routing

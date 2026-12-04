@@ -10,7 +10,6 @@ This is a starter configuration, not a zero-dependency preset. Review `agent/set
 - `agent/settings.json` — Pi preferences, model defaults, and pinned packages.
 - `agent/mcp.json` — lazy MCP servers and host-config imports; credentials use environment variables.
 - `agent/plannotator.json` and `agent/hermes-memory-config.json` — extension-specific settings.
-- `agent/policies/subagents.md` — historical dispatch reference; the automatic subagent extension is not installed.
 - `agent/extensions/guardrails.json` — shared safety policy.
 - `agent/npm/package.json` and `package-lock.json` — reproducible npm package installation; `node_modules` is excluded.
 
@@ -20,12 +19,12 @@ Global skills are loaded from `~/.agents/skills`, which is a separate prerequisi
 
 ## Install on a new machine
 
-1. Install Pi, Node.js/npm, [Herdr](https://herdr.dev), the [`ax` CLI](https://github.com/yusukebe/ax/releases) v0.1.23 or newer, and [Lightpanda](https://github.com/lightpanda-io/browser). On macOS, install stable Lightpanda with `brew install lightpanda-io/browser/lightpanda`. Pi uses Lightpanda's CLI directly for read-only rendered content; Chrome remains available for UI and visual testing. See [Web Tool Routing](agent/AGENTS.md#web-tool-routing).
+1. Install Pi, Node.js/npm, the [`ax` CLI](https://github.com/yusukebe/ax/releases) v0.1.23 or newer, and [Lightpanda](https://github.com/lightpanda-io/browser). On macOS, install stable Lightpanda with `brew install lightpanda-io/browser/lightpanda`. Pi uses Lightpanda's CLI directly for read-only rendered content; Chrome remains available for UI and visual testing. See [Web Tool Routing](agent/AGENTS.md#web-tool-routing).
 2. Clone this repository to `~/.pi`. If `~/.pi` already exists, back it up and merge the reviewed files instead of overwriting it.
-3. Install Herdr's generated Pi integration:
+3. Optional: Install [Rex](https://www.superlogical.com/rex/docs/installation) for tabs and panes. To let Pi manage Rex panes and read their output, install the [Rex skill](https://www.superlogical.com/rex/docs/automate/agent-skill):
 
    ```bash
-   herdr integration install pi
+   rex skill setup --agent pi
    ```
 4. Install the locked npm dependencies:
 
@@ -37,19 +36,13 @@ Global skills are loaded from `~/.agents/skills`, which is a separate prerequisi
 5. Authenticate the configured providers. The default requires ChatGPT/Codex login; the OpenCode Go entries require its provider credential.
 6. Set any MCP credentials you intend to use: `OAK_TOKEN`, `DELPHI_API_KEY`, and `STITCH_API_KEY`. Remove unavailable servers and unnecessary compatibility imports from `agent/mcp.json`.
 7. Install the skills you want under `~/.agents/skills`, or remove that path from `agent/settings.json`.
-8. Start Pi inside Herdr:
-
-   ```bash
-   herdr
-   pi
-   ```
+8. Run `pi` from your project directory in a Rex tab or another terminal.
 
 ## Machine-specific choices
 
 - `externalEditor` is `zed --wait`; change or remove it if Zed is unavailable.
 - Local voice transcription uses the regenerable `parakeet-v3` download.
 - `paper` expects a local MCP server at `127.0.0.1:29979`.
-- Parallel work uses user-managed Herdr panes. Agents start additional sessions only when explicitly requested.
 - Git packages are pinned to commits for reproducible installs. Update those refs deliberately.
 
 ## Deliberately excluded
