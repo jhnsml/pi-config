@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "enableSkillCommands": true,
   "defaultTools": [
     "+codemode"
@@ -105,8 +105,8 @@
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-skill-palette\",\"scope\":\"user\"}": "2.2.0",
-    "{\"source\":\"npm:pi-autoresearch\",\"scope\":\"user\"}": "2.0.0",
-    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.52",
+    "{\"source\":\"npm:pi-autoresearch\",\"scope\":\"user\"}": "2.2.0",
+    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.60",
     "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.1"
   },
   "notices": {
@@ -114,5 +114,6 @@
     "cacheWarming": true,
     "compactionCosts": true,
     "reasoningDrops": true
-  }
+  },
+  "deviceId": "655fed96-fe7c-4dc2-af28-e88914198d19"
 }
