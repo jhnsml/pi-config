@@ -26,6 +26,7 @@ agent/.pi-hermes-locks.sqlite
 interview-sessions.json
 pi-acp/
 .pi-subagents/
+agent-browser
 
 # Machine-local and installer-managed state
 agent/trust.json
