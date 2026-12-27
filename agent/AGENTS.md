@@ -28,6 +28,12 @@ These instructions apply to all pi sessions unless a project-level `AGENTS.md` o
 - Track the IDs of Rex panes you create for the task. Close them when the work is done and verify they are closed, unless the user asks to keep them open. Leave pre-existing panes untouched.
 - Use `open-code-review` through the `open-code-review-delegate` skill for code reviews in every repository. Purely textual/non-code reviews are exempt; mixed reviews use it for code. Report unavailable OCR as a blocker rather than silently skipping it.
 
+## Code Retrieval
+
+- Use `read` for known files or line ranges and `rg` for exact text or identifier occurrences.
+- Use CodeGraph through Codemode for unfamiliar flows, callers, and change impact. If the worktree has no index, use `rg` and bounded reads until the index changes.
+- Batch independent lookups in Codemode. Verify exhaustive claims against source.
+
 ## Web Tool Routing
 
 - Use native `gh` for GitHub repositories, issues, pull requests, gists, and source files. GitHub documentation and GitHub Pages are ordinary websites.

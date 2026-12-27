@@ -1,5 +1,16 @@
 {
   "mcpServers": {
+    "codegraph": {
+      "command": "/Users/yhn/.local/bin/codegraph",
+      "args": ["serve", "--mcp"],
+      "exposure": "codemode",
+      "description": "Indexed source exploration, symbol discovery, callers and dependency analysis.",
+      "env": {
+        "CODEGRAPH_MCP_TOOLS": "search,callers,callees,impact,explore,node",
+        "CODEGRAPH_TELEMETRY": "0",
+        "CODEGRAPH_NO_UPDATE_CHECK": "1"
+      }
+    },
     "headout-ode": {
       "type": "http",
       "url": "https://medusa.dev-headout.com/mcp"

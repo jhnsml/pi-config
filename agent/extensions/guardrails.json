@@ -78,6 +78,9 @@
             "pattern": ".env.sample"
           },
           {
+            "pattern": ".env.schema"
+          },
+          {
             "pattern": ".env.test"
           },
           {
@@ -97,7 +100,7 @@
       {
         "id": "regex-env",
         "name": "Regex env files",
-        "description": "Regex example for env files with writable example, sample, and test variants",
+        "description": "Allow example, sample, test, and .env.schema files",
         "patterns": [
           {
             "pattern": "^\\.env(\\..+)?$",
@@ -106,7 +109,7 @@
         ],
         "allowedPatterns": [
           {
-            "pattern": "^\\.env\\.(example|sample|test)$",
+            "pattern": "^\\.env\\.(example|sample|schema|test)$",
             "regex": true
           },
           {

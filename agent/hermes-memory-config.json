@@ -9,13 +9,13 @@
   "nudgeInterval": 20,
   "nudgeToolCalls": 30,
   "reviewRecentMessages": 24,
-  "reviewEnabled": true,
+  "reviewEnabled": false,
   "reviewTransport": "direct",
-  "memoryOverflowStrategy": "auto-consolidate",
-  "correctionDetection": true,
+  "memoryOverflowStrategy": "reject",
+  "correctionDetection": false,
   "consolidationTimeoutMs": 180000,
-  "flushOnCompact": true,
-  "flushOnShutdown": true,
+  "flushOnCompact": false,
+  "flushOnShutdown": false,
   "flushMinTurns": 8,
   "flushRecentMessages": 30
 }

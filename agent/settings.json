@@ -1,7 +1,9 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.12.0",
   "enableSkillCommands": true,
-  "defaultTools": ["+codemode"],
+  "defaultTools": [
+    "+codemode"
+  ],
   "retry": {
     "enabled": true,
     "maxRetries": 3,
@@ -16,7 +18,7 @@
   "collapseChangelog": true,
   "editorPaddingX": 1,
   "markdown": {
-    "mermaid": "final"
+    "mermaid": "streaming"
   },
   "voice": {
     "version": 2,
@@ -40,9 +42,9 @@
   "enableInstallTelemetry": false,
   "defaultProjectTrust": "ask",
   "doubleEscapeAction": "tree",
-  "treeFilterMode": "no-tools",
+  "treeFilterMode": "default",
   "compaction": {
-    "enabled": false
+    "enabled": true
   },
   "externalEditor": "zed --wait",
   "defaultProvider": "openai-codex",
@@ -51,7 +53,7 @@
   "modelThinkingLevels": {
     "openai-codex/gpt-6.1-terra": "xhigh",
     "openai-codex/gpt-6.2-sol": "medium",
-    "openai-codex/gpt-6.2-astra": "medium",
+    "openai-codex/gpt-6.3-astra": "medium",
     "openai-codex/gpt-6-sol": "medium",
     "openai-codex/gpt-6-luna": "xhigh",
     "opencode/deepseek-v4-pro": "high",
@@ -65,7 +67,7 @@
   "enabledModels": [
     "openai-codex/gpt-6.1-terra",
     "openai-codex/gpt-6.2-sol",
-    "openai-codex/gpt-6.2-astra",
+    "openai-codex/gpt-6.3-astra",
     "openai-codex/gpt-6-sol",
     "openai-codex/gpt-6-luna",
     "opencode/deepseek-v4.1-flash",
@@ -76,7 +78,9 @@
     "claude-code/claude-sonnet-5-5",
     "claude-code/claude-haiku-5-5"
   ],
-  "skills": ["~/.agents/skills"],
+  "skills": [
+    "~/.agents/skills"
+  ],
   "packages": [
     "npm:@aliou/pi-guardrails",
     "npm:pi-skill-palette",
@@ -95,8 +99,8 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-skill-palette\",\"scope\":\"user\"}": "2.2.0",
     "{\"source\":\"npm:pi-autoresearch\",\"scope\":\"user\"}": "2.4.0",
-    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.65",
-    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.1"
+    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.97",
+    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.2"
   },
   "notices": {
     "cacheMisses": true,
@@ -104,5 +108,6 @@
     "compactionCosts": true,
     "reasoningDrops": true
   },
-  "deviceId": "655fed96-fe7c-4dc2-af28-e88914198d19"
+  "deviceId": "655fed96-fe7c-4dc2-af28-e88914198d19",
+  "radiusIntroShown": true
 }
