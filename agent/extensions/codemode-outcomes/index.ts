@@ -25,6 +25,14 @@ function diagnostic(event: ToolResultEvent): string | undefined {
 }
 
 export default function codemodeOutcomes(pi: ExtensionAPI) {
+  // Let Pi truncate and save the full text. Explicit script options take precedence.
+  pi.on('tool_call', (event) => {
+    if (event.toolName !== 'codemode') return;
+    const { code } = event.input;
+    if (typeof code !== 'string' || !code.trim() || code.trimStart().startsWith('// @options:')) return;
+    event.input.code = '// @options: {"max_output_tokens": 4000}\n' + code;
+  });
+
   const labels = new Map<string, string>();
   pi.on('turn_end', () => labels.clear());
 

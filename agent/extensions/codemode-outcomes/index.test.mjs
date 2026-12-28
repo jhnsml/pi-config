@@ -14,6 +14,21 @@ function fixture() {
   return handlers;
 }
 
+test('uses the Pi output budget only for Codemode scripts without options', () => {
+  const { tool_call } = fixture();
+  const input = { code: 'return 42' };
+  tool_call({ toolName: 'codemode', input });
+  assert.equal(input.code, '// @options: {"max_output_tokens": 4000}\nreturn 42');
+  for (const code of ['  // @options: {"max_output_tokens": 0}\nreturn 1', '// @options: {"timeout_ms": 500}\nreturn 1', '']) {
+    const script = { code };
+    tool_call({ toolName: 'codemode', input: script });
+    assert.equal(script.code, code);
+  }
+  const other = { code: 'unrelated' };
+  tool_call({ toolName: 'other', input: other });
+  assert.equal(other.code, 'unrelated');
+});
+
 test('leaves direct tools, clean batches and missing manifests unchanged', () => {
   const { tool_result } = fixture();
   assert.equal(tool_result({ toolName: 'read', isError: true }), undefined);

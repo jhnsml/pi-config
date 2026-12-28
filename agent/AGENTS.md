@@ -27,12 +27,14 @@ These instructions apply to all pi sessions unless a project-level `AGENTS.md` o
 - Work in the current Pi session. Use Rex to open or delegate to another Pi session only when the user explicitly requests it.
 - Track the IDs of Rex panes you create for the task. Close them when the work is done and verify they are closed, unless the user asks to keep them open. Leave pre-existing panes untouched.
 - Use `open-code-review` through the `open-code-review-delegate` skill for code reviews in every repository. Purely textual/non-code reviews are exempt; mixed reviews use it for code. Report unavailable OCR as a blocker rather than silently skipping it.
+- For every local Headout Artifacts (`ho-artifacts-*`) preview, including revisions, open the verified preview file or folder in Plannotator using `plannotator-annotate` or the appropriate Plannotator plugin action. Use the native `plannotator` tool when available. Wait for feedback instead of just sending a `file://` link. Preview approval is separate from permission to publish.
 
 ## Code Retrieval
 
 - Use `read` for known files or line ranges and `rg` for exact text or identifier occurrences.
 - Use CodeGraph through Codemode for unfamiliar flows, callers, and change impact. If the worktree has no index, use `rg` and bounded reads until the index changes.
-- Batch independent lookups in Codemode. Verify exhaustive claims against source.
+- Batch independent lookups in Codemode. Return counts, relevant lines with paths, and unresolved errors instead of raw responses. Verify exhaustive claims against source.
+- Codemode previews about 4,000 tokens by default. If clipped, read the saved output in ranges instead of rerunning the operation. Use an explicit first-line `// @options: {"max_output_tokens": 10000}` when full context matters.
 
 ## Web Tool Routing
 
@@ -40,6 +42,7 @@ These instructions apply to all pi sessions unless a project-level `AGENTS.md` o
 - Use native `ax` for static public pages, raw HTTP/API responses, and focused HTML extraction. Batch independent static requests with `requests`.
 - Use the direct `lightpanda` CLI through `bash` for read-only JavaScript-rendered content or articles that AX returns as navigation, incomplete text, or noise. Read the `web-fetch-routing` skill for CLI commands and fallback rules; keep telemetry disabled and bound execution/output.
 - Use `agent_browser` with Chrome for UI flows, authenticated sessions, accessibility, visual checks, real screenshots, performance, and console/network diagnostics. Lightpanda's text-rendered images do not establish layout or visual correctness.
+- After a page change, wait for the expected selector, `wait --text`, `wait --url`, or `wait --fn` with a timeout. Assert the expected content before capturing evidence. Use fixed delays only when testing timing itself. In `batch --bail`, put the readiness check before the snapshot or screenshot.
 - Choose by the evidence needed, not whether a URL is “live.” Verify useful content and completeness, not just process success; never switch tools to evade rate limits or CAPTCHA.
 
 ## Explain for Understanding

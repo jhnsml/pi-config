@@ -48,7 +48,7 @@
   },
   "externalEditor": "zed --wait",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.2-sol",
+  "defaultModel": "gpt-6.3-astra",
   "defaultThinkingLevel": "medium",
   "modelThinkingLevels": {
     "openai-codex/gpt-6.1-terra": "xhigh",
@@ -85,14 +85,14 @@
     "npm:pi-hermes-memory",
     "npm:pi-agent-browser-native",
     "npm:@observal/pi-insights",
-    "npm:@jhnsml/pi-ax",
-    "npm:@jhnsml/pi-bash-tools",
+    "npm:@jhnsml/pi-ax@0.2.0",
+    "npm:@jhnsml/pi-bash-tools@0.3.0",
     "npm:@tifan/pi-handoff"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-skill-palette\",\"scope\":\"user\"}": "2.2.0",
     "{\"source\":\"npm:pi-autoresearch\",\"scope\":\"user\"}": "2.4.0",
-    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.97",
+    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.98",
     "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.2"
   },
   "notices": {
