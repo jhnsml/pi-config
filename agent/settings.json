@@ -59,10 +59,7 @@
     "opencode/deepseek-v4-pro": "high",
     "opencode/deepseek-v4.1-flash": "high",
     "opencode/grok-4.7": "xhigh",
-    "opencode/glm-5.3-flash": "high",
-    "claude-code/claude-opus-5-5": "medium",
-    "claude-code/claude-sonnet-5-5": "medium",
-    "claude-code/claude-haiku-5-5": "high"
+    "opencode/glm-5.3-flash": "high"
   },
   "enabledModels": [
     "openai-codex/gpt-6.1-terra",
@@ -73,10 +70,7 @@
     "opencode/deepseek-v4.1-flash",
     "opencode/deepseek-v4-pro",
     "opencode/grok-4.7",
-    "opencode/glm-5.3-flash",
-    "claude-code/claude-opus-5-5",
-    "claude-code/claude-sonnet-5-5",
-    "claude-code/claude-haiku-5-5"
+    "opencode/glm-5.3-flash"
   ],
   "skills": [
     "~/.agents/skills"
@@ -93,8 +87,7 @@
     "npm:@observal/pi-insights",
     "npm:@jhnsml/pi-ax",
     "npm:@jhnsml/pi-bash-tools",
-    "npm:@tifan/pi-handoff",
-    "git:github.com/earendil-works/pi-claude-code"
+    "npm:@tifan/pi-handoff"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-skill-palette\",\"scope\":\"user\"}": "2.2.0",
