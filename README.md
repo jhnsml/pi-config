@@ -35,8 +35,31 @@ Global skills are loaded from `~/.agents/skills`, which is a separate prerequisi
    Pi can also install the packages listed in `agent/settings.json` on startup after the configuration is trusted.
 5. Authenticate the configured providers. The default requires ChatGPT/Codex login; the OpenCode Go entries require its provider credential.
 6. Set any MCP credentials you intend to use: `OAK_TOKEN`, `DELPHI_API_KEY`, and `STITCH_API_KEY`. Remove unavailable servers and unnecessary compatibility imports from `agent/mcp.json`.
-7. Install the skills you want under `~/.agents/skills`, or remove that path from `agent/settings.json`.
+7. Install the skills you want under `~/.agents/skills`. Pi discovers them automatically. The exclusions in `agent/settings.json` keep Coralogix skills out of the default prompt.
 8. Run `pi` from your project directory in a Rex tab or another terminal.
+
+## Local maintenance
+
+- **Hermes:** New `skill_manage` creations require approval in the interactive terminal. Other session modes block creation. Existing skill discovery, updates, and persistent memory stay enabled. Run `node ~/.pi/agent/scripts/hermes-audit.mjs` with Node.js 24.2 or later for a monthly review. The script reads local session logs and global Hermes skill metadata. It prints skill names and counts, not session text. It doesn't change skills or run on startup. A reference means a literal path in a tool call or a global `skill_manage` view, not a confirmed invocation. Review the candidates before merging or hiding anything.
+- **Codemode:** Run `/codemode-stats` to see text preview sizes since session start or reload. The extension flags previews at 12 KiB and suggests filtering at 24 KiB. It excludes images, headers and saved files. These are UTF-8 bytes, not token counts. The existing preview limit still applies.
+- **CodeGraph:** In a trusted interactive Git worktree, choose **Index** to initialize a missing index in the background or **Don't ask again** to remember a decline. Dismiss the prompt to skip this time. Use `/codegraph-init` to reconsider or diagnose. This requires Git, Python 3 with POSIX file locking, and the CodeGraph CLI. Decisions and locks stay under `~/.pi/agent/codegraph-init/`. CodeGraph handles synchronization; Pi does not schedule sync jobs.
+
+### Consolidate Hermes memories
+
+Run `/reload` after installing the extension. In the interactive terminal, start with `/memory-consolidate-all --dry-run` to list character counts and budgets. This inventory makes no model calls or backups. Combine `--dry-run` with any of these selections:
+
+| Command | Nonempty stores selected |
+| --- | --- |
+| `/memory-consolidate-all` | Global notes, user preferences, failures, and every project |
+| `/memory-consolidate-all --global` | Global notes, user preferences, and failures |
+| `/memory-consolidate-all --project payload` | The exact `payload` project only |
+| `/memory-consolidate-all --over-budget` | Only stores over their configured character goal |
+
+Confirm the displayed model and selection before sending data. The command saves the selected Markdown sources under `~/.pi/agent/consolidation-backups/run-*/` and requests one proposal per store. It uses the installed Hermes direct transport and exact model override, without falling back to the session model. It does not process skills or session transcripts.
+
+Review the combined changes in Plannotator. **Approve applies the whole proposal.** Dismiss or submit feedback to leave memories unchanged. Changed files invalidate the review. Writes are atomic per store, not across stores: on failure, check the reported store and the backup manifest before retrying. After writes, run `/memory-sync-markdown` and then `/reload`. Keep backups private: the numbered files contain original memories and `review.md` contains proposed edits. Delete the run directory when you no longer need it.
+
+This command uses internal APIs from the local `pi-hermes-memory` npm installation. After upgrading Hermes, run `node --test agent/extensions/memory-consolidate-all/index.test.mjs` before applying real changes. Set `PI_SDK` to Pi's `dist/index.js` if the SDK is installed elsewhere.
 
 ## Machine-specific choices
 

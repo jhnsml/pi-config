@@ -59,6 +59,20 @@
   "policies": {
     "rules": [
       {
+        "id": "personal-keys-directory",
+        "name": "Personal keys directory",
+        "patterns": [
+          {
+            "pattern": "^(?:~|/Users/yhn)/Desktop/personal/keys(?:/|$)",
+            "regex": true
+          }
+        ],
+        "protection": "noAccess",
+        "respectCwd": false,
+        "onlyIfExists": false,
+        "enabled": true
+      },
+      {
         "id": "secret-env-files",
         "name": "Secret env files",
         "description": "Block .env files and variants",

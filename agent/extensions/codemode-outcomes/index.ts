@@ -34,6 +34,21 @@ export default function codemodeOutcomes(pi: ExtensionAPI) {
   });
 
   const labels = new Map<string, string>();
+  const emptyStats = () => ({ results: 0, bytes: 0, peak: 0, medium: 0, large: 0, over: 0 });
+  let stats = emptyStats();
+  pi.on('session_start', () => {
+    labels.clear();
+    stats = emptyStats();
+  });
+  pi.registerCommand('codemode-stats', {
+    description: 'Show Codemode text preview sizes since session start or reload',
+    handler: async (_, ctx) => {
+      ctx.ui.notify([
+        `Codemode previews: ${stats.results} results, ${stats.bytes} bytes total, ${stats.peak} bytes peak`,
+        `4–<12 KiB: ${stats.medium} · 12–<24 KiB: ${stats.large} · ≥24 KiB: ${stats.over}`,
+      ].join('\n'), 'info');
+    },
+  });
   pi.on('turn_end', () => labels.clear());
 
   pi.on('tool_result', (event) => {
@@ -45,8 +60,8 @@ export default function codemodeOutcomes(pi: ExtensionAPI) {
     if (event.toolName !== 'codemode') return;
 
     // The final manifest also covers calls that were blocked before tool_result.
-    const calls = (event.details as CodemodeToolDetails | undefined)?.calls;
-    if (!Array.isArray(calls)) return;
+    const manifest = (event.details as CodemodeToolDetails | undefined)?.calls;
+    const calls = Array.isArray(manifest) ? manifest : [];
     const items: string[] = [];
     let count = 0;
     for (const [i, call] of calls.entries()) {
@@ -59,17 +74,31 @@ export default function codemodeOutcomes(pi: ExtensionAPI) {
         items.push(`#${i + 1} ${label ?? `${name}: ${call.status}`}`);
       }
     }
-    if (!count) return;
     if (count > items.length) items.push(`+${count - items.length} more`);
+    const notes = count ? [`Child outcomes (${count}/${calls.length} flagged): ${items.join('; ')}`] : [];
 
-    // Pi hides the first (script header) block and previews the start of the rest.
+    // Measure returned text, not the hidden header, image data, saved files or our notes.
     const content = [...event.content];
     const header = content[0];
-    const afterHeader = header?.type === 'text' && /^Script (completed|failed)\n/.test(header.text);
-    content.splice(afterHeader ? 1 : 0, 0, {
-      type: 'text',
-      text: `Child outcomes (${count}/${calls.length} flagged): ${items.join('; ')}\n`,
-    });
+    const start = header?.type === 'text' && /^Script (completed|failed)\n/.test(header.text) ? 1 : 0;
+    let bytes = 0;
+    for (const block of content.slice(start)) {
+      if (block.type === 'text') bytes += Buffer.byteLength(block.text);
+    }
+    stats.results++;
+    stats.bytes += bytes;
+    stats.peak = Math.max(stats.peak, bytes);
+    const kib = bytes / 1024;
+    if (kib >= 24) {
+      stats.over++;
+      notes.push(`Codemode: ${kib.toFixed(1)} KiB. Filter to relevant fields or lines next time.`);
+    } else if (kib >= 12) {
+      stats.large++;
+      notes.push(`Codemode: large preview (${kib.toFixed(1)} KiB).`);
+    } else if (kib >= 4) stats.medium++;
+
+    if (!notes.length) return;
+    content.splice(start, 0, { type: 'text', text: notes.join('\n') + '\n' });
     return { content, structuredContent: event.structuredContent };
   });
 }

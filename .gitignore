@@ -18,6 +18,8 @@ agent/models-store.json
 
 # Sessions, memory, logs, databases
 agent/sessions/
+agent/codegraph-init/
+agent/consolidation-backups/
 agent/projects-memory/
 agent/pi-hermes-memory/
 agent/usage-data/

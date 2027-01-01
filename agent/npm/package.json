@@ -2,16 +2,16 @@
   "name": "pi-extensions",
   "private": true,
   "dependencies": {
-    "@aliou/pi-guardrails": "^0.24.2",
+    "@aliou/pi-guardrails": "^0.26.0",
     "@jhnsml/pi-ax": "^0.2.0",
     "@jhnsml/pi-bash-tools": "^0.3.0",
     "@observal/pi-insights": "^1.2.3",
-    "@plannotator/pi-extension": "^0.29.58",
+    "@plannotator/pi-extension": "^0.29.64",
     "@sherif-fanous/pi-catppuccin": "^0.3.0",
     "@tifan/pi-handoff": "^2.2.2",
-    "pi-agent-browser-native": "^0.9.98",
+    "pi-agent-browser-native": "^0.9.101",
     "pi-autoresearch": "^2.4.0",
-    "pi-hermes-memory": "^0.14.3",
+    "pi-hermes-memory": "^0.15.0",
     "pi-skill-palette": "^2.2.0",
     "pi-smart-fetch": "^0.3.23"
   }

@@ -10,7 +10,10 @@ const batch = (...calls) => ({
 
 function fixture() {
   const handlers = {};
-  codemodeOutcomes({ on: (name, handler) => { handlers[name] = handler; } });
+  codemodeOutcomes({
+    on: (name, handler) => { handlers[name] = handler; },
+    registerCommand: (name, command) => { handlers[name] = command.handler; },
+  });
   return handlers;
 }
 
@@ -33,7 +36,7 @@ test('leaves direct tools, clean batches and missing manifests unchanged', () =>
   const { tool_result } = fixture();
   assert.equal(tool_result({ toolName: 'read', isError: true }), undefined);
   assert.equal(tool_result(batch({ id: 'a/1', name: 'read', status: 'ok' })), undefined);
-  assert.equal(tool_result({ toolName: 'codemode' }), undefined);
+  assert.equal(tool_result({ toolName: 'codemode', content: [text('no manifest')] }), undefined);
 });
 
 test('reports blocked and cancelled calls without leaking their arguments or changing the parent status', () => {
@@ -72,6 +75,36 @@ test('identifies an unindexed worktree even on ok and clears abandoned diagnosti
   tool_result(child);
   turn_end();
   assert.equal(tool_result(event), undefined);
+});
+
+test('measures UTF-8 previews once, excludes headers and images, and resets on session start', async () => {
+  const handlers = fixture();
+  const send = (n) => handlers.tool_result({ toolName: 'codemode', content: [header,
+    { type: 'image', data: 'a'.repeat(32000) }, text('é'.repeat(n / 2))] });
+  handlers.tool_result({ ...batch(), parentToolCallId: 'nested' });
+  assert.equal(send(4094), undefined);
+  assert.equal(send(4096), undefined);
+  assert.match(send(12288).content[1].text, /large preview/);
+  assert.match(send(24576).content[1].text, /Filter/);
+  let report;
+  const stats = () => handlers['codemode-stats']('', { ui: { notify: s => { report = s; } } });
+  await stats();
+  assert.match(report, /4 results, 45054 bytes total, 24576 bytes peak/);
+  assert.match(report, /12 KiB: 1 .*24 KiB: 1 .*24 KiB: 1/);
+  handlers.session_start();
+  await stats();
+  assert.match(report, /0 results, 0 bytes/);
+});
+
+test('combines child diagnostics and size warnings without truncating or losing structured output', () => {
+  const { tool_result } = fixture();
+  const event = batch({ name: 'read', status: 'error' });
+  event.content = [text('x'.repeat(25000))];
+  event.structuredContent = { ok: false };
+  const patch = tool_result(event);
+  assert.match(patch.content[0].text, /Child outcomes.*\nCodemode:.*Filter/);
+  assert.equal(patch.content[1], event.content[0]);
+  assert.equal(patch.structuredContent, event.structuredContent);
 });
 
 test('limits long summaries and preserves original failure output', () => {

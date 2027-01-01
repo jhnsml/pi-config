@@ -1,9 +1,7 @@
 {
   "lastChangelogVersion": "1.12.0",
   "enableSkillCommands": true,
-  "defaultTools": [
-    "+codemode"
-  ],
+  "defaultTools": ["+codemode"],
   "retry": {
     "enabled": true,
     "maxRetries": 3,
@@ -65,16 +63,18 @@
     "openai-codex/gpt-6.1-terra",
     "openai-codex/gpt-6.2-sol",
     "openai-codex/gpt-6.3-astra",
-    "openai-codex/gpt-6-sol",
     "openai-codex/gpt-6-luna",
+    "xai/grok-4.7",
+    "xai/grok-5-beta",
     "opencode/deepseek-v4.1-flash",
-    "opencode/deepseek-v4-pro",
-    "opencode/grok-4.7",
+    "opencode/gemini-4-neon",
+    "opencode/kimi-k3.1-pro",
+    "opencode/kimi-k3.1-pro-fast",
+    "opencode/qwen3.8-max",
+
     "opencode/glm-5.3-flash"
   ],
-  "skills": [
-    "~/.agents/skills"
-  ],
+  "skills": ["!skills/cx-*/**", "!skills/coralogix-docs/**"],
   "packages": [
     "npm:@aliou/pi-guardrails",
     "npm:pi-skill-palette",
@@ -92,8 +92,8 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-skill-palette\",\"scope\":\"user\"}": "2.2.0",
     "{\"source\":\"npm:pi-autoresearch\",\"scope\":\"user\"}": "2.4.0",
-    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.98",
-    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.2"
+    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.101",
+    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.26.0"
   },
   "notices": {
     "cacheMisses": true,

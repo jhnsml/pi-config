@@ -29,6 +29,11 @@ These instructions apply to all pi sessions unless a project-level `AGENTS.md` o
 - Use `open-code-review` through the `open-code-review-delegate` skill for code reviews in every repository. Purely textual/non-code reviews are exempt; mixed reviews use it for code. Report unavailable OCR as a blocker rather than silently skipping it.
 - For every local Headout Artifacts (`ho-artifacts-*`) preview, including revisions, open the verified preview file or folder in Plannotator using `plannotator-annotate` or the appropriate Plannotator plugin action. Use the native `plannotator` tool when available. Wait for feedback instead of just sending a `file://` link. Preview approval is separate from permission to publish.
 
+## Hermes skills
+
+- Create a Hermes skill only when the user explicitly requests it. Use `skill_manage` and get approval for each creation. Do not retry a declined request or write skill files directly. Update an existing match instead of creating a duplicate. Use project scope for repository-specific procedures.
+- For a monthly skill review, run `node ~/.pi/agent/scripts/hermes-audit.mjs`. Treat missing references and similar descriptions as leads, not proof. Get approval before consolidating, moving, hiding, or deleting skills. Prefer `disable-model-invocation: true` for rare skills that should stay manually available.
+
 ## Code Retrieval
 
 - Use `read` for known files or line ranges and `rg` for exact text or identifier occurrences.
